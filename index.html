@@ -3,80 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PMO Governance Portal</title>
+  <title>FR Y Reporting Automation Model</title>
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header class="hero">
     <div>
-      <p class="eyebrow">Enterprise PMO Evidence Portal</p>
-      <h1>PMO Governance & Agile Delivery Dashboard</h1>
-      <p>Portfolio health, RAID log, Agile velocity, burndown tracking, and resource utilization for transformation governance.</p>
+      <p class="eyebrow">Regulatory Reporting Automation</p>
+      <h1>FR Y Reporting Automated Submission Model</h1>
+      <p>
+        Prototype workflow for FR Y-9C / FR Y-14 style reporting: data intake,
+        validations, attestations, export generation, audit evidence, and submission readiness tracking.
+      </p>
     </div>
-    <div class="score-card">
-      <span>Overall Health</span>
-      <strong>Green</strong>
-      <small>92% delivery confidence</small>
+    <div class="status-card">
+      <span>Submission Readiness</span>
+      <strong id="readiness">87%</strong>
+      <small>Pending 3 validations</small>
     </div>
   </header>
 
   <main>
     <section class="grid cards">
-      <article><span>Total Projects</span><strong>18</strong><small>Across 4 portfolios</small></article>
-      <article><span>On Track</span><strong>14</strong><small>78% healthy delivery</small></article>
-      <article><span>At Risk</span><strong>3</strong><small>Mitigation in progress</small></article>
-      <article><span>Critical</span><strong>1</strong><small>Executive escalation</small></article>
+      <article><span>Reports in Scope</span><strong>4</strong><small>FR Y-9C, 9LP, 14M, 14Q</small></article>
+      <article><span>Validation Rules</span><strong>128</strong><small>Balance, variance, completeness</small></article>
+      <article><span>Open Exceptions</span><strong>7</strong><small>3 high priority</small></article>
+      <article><span>Audit Evidence</span><strong>96%</strong><small>Lineage and approvals captured</small></article>
+    </section>
+
+    <section class="workflow panel">
+      <h2>Automated Submission Workflow</h2>
+      <div class="steps">
+        <div class="step done">1<br><span>Source Intake</span></div>
+        <div class="step done">2<br><span>Data Mapping</span></div>
+        <div class="step active">3<br><span>Validation</span></div>
+        <div class="step">4<br><span>Approval</span></div>
+        <div class="step">5<br><span>Export File</span></div>
+        <div class="step">6<br><span>Submission Log</span></div>
+      </div>
     </section>
 
     <section class="grid two">
       <div class="panel">
-        <h2>Project Health by RAG</h2>
-        <canvas id="ragChart"></canvas>
+        <h2>Exception Trend</h2>
+        <canvas id="exceptionChart"></canvas>
       </div>
       <div class="panel">
-        <h2>6-Month Agile Velocity</h2>
-        <canvas id="velocityChart"></canvas>
+        <h2>Report Completion by Schedule</h2>
+        <canvas id="completionChart"></canvas>
       </div>
     </section>
 
     <section class="grid two">
       <div class="panel">
-        <h2>Planned vs Actual Burndown</h2>
-        <canvas id="burndownChart"></canvas>
+        <h2>Validation Control Center</h2>
+        <table>
+          <thead><tr><th>Rule</th><th>Report</th><th>Status</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr><td>Assets = Liabilities + Equity</td><td>FR Y-9C HC</td><td><span class="pill green">Passed</span></td><td>Finance Control</td></tr>
+            <tr><td>Quarter-over-quarter variance &gt; 10%</td><td>FR Y-9C HI</td><td><span class="pill amber">Review</span></td><td>Reg Reporting</td></tr>
+            <tr><td>Required field completeness</td><td>FR Y-14M</td><td><span class="pill red">Failed</span></td><td>Data Ops</td></tr>
+            <tr><td>Submission file format check</td><td>FR Y-9C</td><td><span class="pill green">Passed</span></td><td>Automation Lead</td></tr>
+          </tbody>
+        </table>
       </div>
+
       <div class="panel">
-        <h2>Resource Utilization</h2>
-        <canvas id="resourceChart"></canvas>
+        <h2>Submission Package</h2>
+        <div class="package-list">
+          <div><strong>Mapped data file</strong><span>Generated</span></div>
+          <div><strong>Validation report</strong><span>Generated</span></div>
+          <div><strong>Attestation checklist</strong><span>Pending</span></div>
+          <div><strong>Audit trail</strong><span>Generated</span></div>
+          <div><strong>Submission confirmation</strong><span>Awaiting filing</span></div>
+        </div>
+        <button onclick="generateExport()">Generate Sample Export</button>
+        <pre id="exportBox"></pre>
       </div>
     </section>
 
     <section class="panel">
-      <h2>RAID Log</h2>
-      <table>
-        <thead>
-          <tr><th>Type</th><th>Description</th><th>Owner</th><th>Status</th><th>Due</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Risk</td><td>API dependency may impact sprint 5 delivery</td><td>Tech Lead</td><td><span class="pill amber">Mitigating</span></td><td>Jun 28</td></tr>
-          <tr><td>Issue</td><td>UAT signoff delayed by business team</td><td>PMO</td><td><span class="pill red">Escalated</span></td><td>Jun 20</td></tr>
-          <tr><td>Action</td><td>Finalize executive steering committee pack</td><td>Program Manager</td><td><span class="pill green">On Track</span></td><td>Jun 18</td></tr>
-          <tr><td>Decision</td><td>Approve cloud migration release window</td><td>Sponsor</td><td><span class="pill amber">Pending</span></td><td>Jun 24</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="panel">
-      <h2>Governance Evidence Summary</h2>
-      <p>
-        This portal demonstrates structured program governance, Agile delivery oversight, executive reporting,
-        RAID management, resource planning, and measurable portfolio health tracking.
-      </p>
+      <h2>Model Architecture</h2>
+      <div class="architecture">
+        <div>Core Banking / GL / Loan Systems</div>
+        <span>→</span>
+        <div>ETL & Data Quality Layer</div>
+        <span>→</span>
+        <div>FR Y Mapping Engine</div>
+        <span>→</span>
+        <div>Validation & Exception Management</div>
+        <span>→</span>
+        <div>Approval + Export + Audit Evidence</div>
+      </div>
     </section>
   </main>
 
   <footer>
-    Built by Premnath Raja • PMO Governance Portal • GitHub Pages Ready
+    Prototype by Premnath Raja • Regulatory Reporting Automation • GitHub Pages Ready
   </footer>
 
   <script src="script.js"></script>
