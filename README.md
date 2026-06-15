@@ -1,43 +1,38 @@
-# GitHub PMO Portal
+# PMO Governance Portal
 
-A deployable React/Vite GitHub-based project management framework portal for PMO governance, Scrum/Agile delivery, RAG status, RAID risk, burndown, velocity, and resource utilization.
+A GitHub Pages-ready PMO Governance and Agile Delivery dashboard.
+
+## Includes
+
+- Portfolio health cards
+- RAG status chart
+- Agile velocity chart
+- Planned vs actual burndown
+- Resource utilization
+- RAID log
+- Governance evidence summary
 
 ## Local Run
 
-```bash
-npm install
-npm run dev
-```
+Open `index.html` in your browser.
 
-## Deploy to Vercel
+Recommended:
 
-1. Push this folder to GitHub.
-2. Go to Vercel and import the repository.
-3. Framework preset: Vite.
-4. Build command: `npm run build`
-5. Output directory: `dist`
+1. Open the folder in Visual Studio Code
+2. Install the Live Server extension
+3. Right-click `index.html`
+4. Click **Open with Live Server**
 
-## Deploy to GitHub Pages
+## Publish on GitHub Pages
 
-1. Use repository name: `github-pmo-portal`, or update `vite.config.js` base path.
-2. Enable GitHub Pages using GitHub Actions in repository settings.
-3. Push to `main`.
-4. The included workflow will build and publish the site.
+1. Create a public GitHub repository named `pmo-governance-portal`
+2. Upload all files from this folder
+3. Go to **Settings → Pages**
+4. Source: **Deploy from a branch**
+5. Branch: **main**
+6. Folder: **/root**
+7. Click **Save**
 
-Expected URL:
+Your live site will be:
 
-```text
-https://<your-github-username>.github.io/github-pmo-portal/
-```
-
-## NIW Evidence Positioning
-
-This portal demonstrates a governance-driven system integrating:
-
-- Agile/Scrum execution
-- PMO governance
-- RAG project health
-- RAID risk control
-- resource utilization
-- delivery predictability metrics
-- executive reporting
+`https://YOUR-GITHUB-USERNAME.github.io/pmo-governance-portal/`

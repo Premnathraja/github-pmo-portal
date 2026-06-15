@@ -1,0 +1,147 @@
+:root {
+  --bg: #0f172a;
+  --panel: #ffffff;
+  --muted: #64748b;
+  --text: #0f172a;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #eef2ff;
+  color: var(--text);
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  color: white;
+  padding: 48px 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  opacity: .85;
+}
+
+.hero h1 {
+  margin: 10px 0;
+  font-size: 42px;
+  max-width: 800px;
+}
+
+.hero p {
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.score-card {
+  min-width: 220px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.25);
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.score-card strong {
+  display: block;
+  font-size: 36px;
+  margin: 8px 0;
+  color: #86efac;
+}
+
+main {
+  padding: 32px 8%;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.cards article, .panel {
+  background: var(--panel);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  padding: 24px;
+}
+
+.cards span, small {
+  color: var(--muted);
+}
+
+.cards strong {
+  display: block;
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+canvas {
+  max-height: 320px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+th {
+  background: #f8fafc;
+  color: #334155;
+}
+
+.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.green { background: #dcfce7; color: #166534; }
+.amber { background: #fef3c7; color: #92400e; }
+.red { background: #fee2e2; color: #991b1b; }
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #64748b;
+}
+
+@media (max-width: 900px) {
+  .hero { flex-direction: column; align-items: flex-start; }
+  .cards, .two { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 32px; }
+}

@@ -1,12 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub PMO Portal</title>
+  <title>PMO Governance Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Enterprise PMO Evidence Portal</p>
+      <h1>PMO Governance & Agile Delivery Dashboard</h1>
+      <p>Portfolio health, RAID log, Agile velocity, burndown tracking, and resource utilization for transformation governance.</p>
+    </div>
+    <div class="score-card">
+      <span>Overall Health</span>
+      <strong>Green</strong>
+      <small>92% delivery confidence</small>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid cards">
+      <article><span>Total Projects</span><strong>18</strong><small>Across 4 portfolios</small></article>
+      <article><span>On Track</span><strong>14</strong><small>78% healthy delivery</small></article>
+      <article><span>At Risk</span><strong>3</strong><small>Mitigation in progress</small></article>
+      <article><span>Critical</span><strong>1</strong><small>Executive escalation</small></article>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <h2>Project Health by RAG</h2>
+        <canvas id="ragChart"></canvas>
+      </div>
+      <div class="panel">
+        <h2>6-Month Agile Velocity</h2>
+        <canvas id="velocityChart"></canvas>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <h2>Planned vs Actual Burndown</h2>
+        <canvas id="burndownChart"></canvas>
+      </div>
+      <div class="panel">
+        <h2>Resource Utilization</h2>
+        <canvas id="resourceChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>RAID Log</h2>
+      <table>
+        <thead>
+          <tr><th>Type</th><th>Description</th><th>Owner</th><th>Status</th><th>Due</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Risk</td><td>API dependency may impact sprint 5 delivery</td><td>Tech Lead</td><td><span class="pill amber">Mitigating</span></td><td>Jun 28</td></tr>
+          <tr><td>Issue</td><td>UAT signoff delayed by business team</td><td>PMO</td><td><span class="pill red">Escalated</span></td><td>Jun 20</td></tr>
+          <tr><td>Action</td><td>Finalize executive steering committee pack</td><td>Program Manager</td><td><span class="pill green">On Track</span></td><td>Jun 18</td></tr>
+          <tr><td>Decision</td><td>Approve cloud migration release window</td><td>Sponsor</td><td><span class="pill amber">Pending</span></td><td>Jun 24</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Governance Evidence Summary</h2>
+      <p>
+        This portal demonstrates structured program governance, Agile delivery oversight, executive reporting,
+        RAID management, resource planning, and measurable portfolio health tracking.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Built by Premnath Raja • PMO Governance Portal • GitHub Pages Ready
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
